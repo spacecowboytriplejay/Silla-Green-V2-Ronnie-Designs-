@@ -1,87 +1,70 @@
-# Silla Green · website V2
+# Silla Green · website V3 (Black and Gold)
 
-> V1 was the holding page at `sillaglobal.com/silla-green.html`, built to complete the Huawei partner registration.
-> This is the market-ready replacement. It ships as its own repo and its own Vercel project.
+Static site. No build step. Vercel project `silla-green-v2-ronnie-designs`, framework preset **Other**, live at sillagreen.com.
 
-Static site. No build step. Drop the contents of this folder into the repo root, push, import to Vercel with framework preset **Other**, leave build command and output directory empty.
-
-Built on Ronney Stengert's 2026 proposal deck so print and web carry one CI. Colours were sampled directly from the PDF rather than guessed.
+V3 is a rebuild from Ronny Stengert's 2026 company profile (Black & Gold, 17 pages). The site follows the profile page for page so print and web carry one CI. V2 (sand and mint, Skywell, Huawei, Eco Farm) is retired; it stays in git history.
 
 ---
 
-## Brand tokens
+## Brand tokens (sampled from the profile pages)
 
-| Token | Value | Where it came from |
+| Token | Value | Use |
 |---|---|---|
-| Sand | `#D9D6C5` | Deck background |
-| Sand light | `#E7E4D8` | Derived tint for cards |
-| Mint | `#94DAC9` | Deck accent panels |
-| Mint deep | `#629084` | Deck duotone shadow |
-| Charcoal | `#505151` | Deck headings and body |
-| Ink | `#2E2F2F` | Derived, for web contrast |
-| Obsidian | `#121917` | New. The dark corridor section only. |
+| Ink | `#0D0C0C` | Page black |
+| Ink 2 | `#121111` | Alternating section black |
+| Panel | `#161515` | Cards |
+| Gold | `#D3AE62` | Emphasis words, numbers, rules |
+| Foil | `assets/sg/gold-foil.jpg` | Diagonals, closing triangles, primary buttons |
+| Teal | `#2A9D8F` / `#39B3A3` | Eyebrows and icons (from the leaf) |
+| Text | `#C8C7C7` | Body copy |
 
-**Typeface: Raleway only.** Weights 200, 300, 400, 500, 700, 800, latin subset, self-hosted in `assets/fonts`. No Google Fonts request, so the page renders identically on networks that block third-party CDNs.
+**Typeface: Raleway only**, self-hosted in `assets/fonts`.
 
-One flag: the heavy display caps in the deck may be Montserrat rather than Raleway. The site is built entirely in Raleway per brand direction. If Ronney confirms the display face, it is a one-line swap in the `@font-face` block.
-
----
-
-## What is Ronney's and what is new
-
-**Straight from the deck:** the cover lockup and duotone treatment, "Powering Africa's electric future", the greener-future copy, the four stat tiles, EV Mobility three-card layout, the bus and SUV spec boards, the charging network trio, the four market-position pillars, the partner set, the four-phase roadmap, the leadership list, and the contact block.
-
-**New, built from the agreed direction:**
-
-- **The atoms / electrons / bits layer strip.** The thesis section reframes the business as three stacked layers rather than a product list. Atoms are the physical build, electrons are generation and charging, bits are the AI and telemetry. It is the clearest articulation of why this is an infrastructure company and not a car dealer.
-- **"We turn electrons into economic throughput"** promoted to the thesis headline. Strongest line in the group's copy.
-- **The dark corridor section.** A live-telemetry canvas where nodes are depots and the pulses are load moving between them. This is the real-versus-rendered balance we discussed: real footage frames sitting directly beneath a rendered network layer. Most infrastructure sites are all render and read as vapourware; most operator sites are all footage and read as small. The blend is the position.
-- **Corridor status nodes** showing South Africa and Botswana as live, Uganda and the West and East Africa markets as dated. Honest, and it makes the roadmap feel operational rather than aspirational.
+Photography is greyscale, as in the profile. Every rendered image carries a "Concept visualisation" label, as in the profile.
 
 ---
 
-## Footage slots
+## Page map (profile page → site section)
 
-The site is built to receive video. Four slots are marked in the HTML with `FOOTAGE SLOT` comments.
+| Profile | Section |
+|---|---|
+| 1 Cover | `#top` hero |
+| 2 Who we are | `#who` |
+| 3 Why fleets stay on diesel | `#problem` |
+| 4 One owner, five steps | `#approach` |
+| 5 How a hub works | `#hub` |
+| 6 What we deliver | `#services` |
+| 7 Pilot 01, the N1 Green Corridor | `#pilot` |
+| 8 Inside the hub | `#layout` |
+| 9 Designed megawatt-ready | `#freight` |
+| 10 South Africa first | `#where` |
+| 11 Part of Silla Global | `#group` |
+| 12 Roadmap | `#roadmap` |
+| 13 to 16 Chairperson and leadership | `#leadership` |
+| 17 Contact | `#contact` |
 
-**Slot 01 · hero.** Replace the `<img>` inside `.hero .bed` with:
+## Deliberate differences from the PDF
 
-```html
-<video autoplay muted loop playsinline poster="assets/img/hero-logistics.jpg">
-  <source src="assets/video/hero.mp4" type="video/mp4">
-</video>
-```
+Public web is indexed and permanent, so a few lines are held tighter than the profile:
 
-The duotone and tint layers sit above it, so any footage automatically lands in CI. Aim for 8 to 12 seconds, no audio, under 4MB, 1920 wide.
-
-**Slots 02 to 04 · the corridor strip.** Same swap inside each `.frame`. Short loops of the conversion floor, a depot charging session and the solar field.
-
-Shot list worth getting on the Botswana or China trip, in priority order: a bus pulling into a charging bay and the connector going in; the conversion floor with people working; a drone rise over the solar field; a driver's-eye corridor run; the grid operations screens. Real people and real steel. That is the whole differentiator against every rendered competitor site.
-
----
-
-## Before it goes live
-
-1. **Domain.** Find and replace `REPLACE-WITH-DOMAIN.com` in `index.html`. The deck says `www.sillagreen.com`, which is not registered yet. Docky was asked to register it.
-2. **Leadership photographs.** The team section is deliberately built **without portraits**. The portraits in the proposal deck are synthetic stand-ins, which is fine in a PDF sent to a counterparty and a real credibility risk on a public site that gets indexed and read by journalists. Add real headshots after the shoot, or leave the section as text.
-3. **Confirm the sixth partner.** The crest logo in the deck is described only as "strategic investor and offtaker" and is currently unnamed on the site.
-4. **Numbers check.** `$1B+` is a valuation *target*, and the site labels it that way. Keep that word. Dropping it turns an ambition into a claim.
-
----
+1. **Pilot 01 tense.** "will run five electric buses" and "a hub designed for on-site solar", not "puts into service" and "solar-powered hub". The pilot is in development; the site does not describe it as operating.
+2. **How a hub works.** "is designed to generate, store and deliver", for the same reason.
+3. **Partners.** Grey Matter Engineering is named. The clean power and charging operator is described, not named, until the consortium is cleared for public naming. To restore, add a second `.partner` block in `#group`.
+4. **Bios.** Africa Media Fund lines removed from the Chairperson and CIO bios. Jan Aphane's advisory role is described as "traditional leadership in Makhado" rather than naming the Chief.
+5. **Contact.** `info@sillaglobal.com` until a Silla Green mailbox exists. No company registration number until verified.
+6. **Disclaimer** carried from page 17.
 
 ## Files
 
 | Path | What |
 |---|---|
 | `index.html` | Whole site. CSS and JS inlined. |
-| `assets/logo-white.png` | Official white logo, unchanged. |
-| `assets/fonts/` | Raleway, 6 weights, woff2, latin. |
-| `assets/img/` | Imagery lifted from the proposal deck so web matches print. |
-| `assets/favicon.svg` | Leaf mark on obsidian. |
-| `og.png` | 1200x630 share card. |
-| `robots.txt`, `sitemap.xml` | Indexing. |
-| `vercel.json` | Caching and security headers. |
+| `links.html` | Link-in-bio page at `/links`. |
+| `assets/sg/` | Images cropped from the profile, wordmark, G monogram, foil, grain, favicons. |
+| `assets/fonts/` | Raleway, 6 weights, woff2. |
+| `og.jpg` | 1200x630 share card. |
+| `robots.txt`, `sitemap.xml`, `vercel.json` | Indexing, caching, security headers. |
 
-Roughly 1.5MB on first load, mostly imagery, all below-fold images lazy-loaded. If you want it lighter, the hero image is the single biggest file and a 10-second video would replace it anyway.
+Note: `/assets/*` is cached for 30 days. Ship changed images under new filenames rather than overwriting.
 
-The corridor animation respects `prefers-reduced-motion` and stops entirely when it is set.
+Scroll reveals respect `prefers-reduced-motion`.
