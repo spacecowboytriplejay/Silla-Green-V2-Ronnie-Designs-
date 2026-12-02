@@ -9,7 +9,7 @@
  * Script properties (Project Settings > Script properties):
  *   SHARED_SECRET   long random string, the same value as the Vercel env var
  *   ALERT_TO        comma-separated emails for every new enquiry
- *   RESTRICTED_TO   comma-separated emails for partnership and finance enquiries only
+ *   RESTRICTED_TO   optional; if set, partnership and finance enquiries alert only these emails
  *
  * Setup: paste this file, run setup() once, then Deploy > New deployment >
  * Web app, execute as Me, access Anyone. Copy the /exec URL.
@@ -112,7 +112,7 @@ function doPost(e) {
 }
 
 function alert_(props, r, routing) {
-  const to = routing === 'Restricted' ? props.getProperty('RESTRICTED_TO') : props.getProperty('ALERT_TO');
+  const to = (routing === 'Restricted' && props.getProperty('RESTRICTED_TO')) || props.getProperty('ALERT_TO');
   if (!to) return;
   const subject = (routing === 'Restricted' ? '[Restricted] ' : '') + 'Silla Green enquiry ' + r['Ref'] + ': ' + (r['Organisation'] || r['Name']);
   const body = [
