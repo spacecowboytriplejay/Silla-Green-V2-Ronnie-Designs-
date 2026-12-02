@@ -9,11 +9,14 @@
  * Script properties (Project Settings > Script properties):
  *   SHARED_SECRET   long random string, the same value as the Vercel env var
  *   ALERT_TO        comma-separated emails for every new enquiry
- *   RESTRICTED_TO   optional; if set, partnership and finance enquiries alert only these emails
  *
  * Setup: paste this file, run setup() once, then Deploy > New deployment >
  * Web app, execute as Me, access Anyone. Copy the /exec URL.
  */
+
+// Partnership and project finance enquiries alert only these people.
+// Replace DR_K_EMAIL with Dr K's address (keep the comma).
+const RESTRICTED_EMAILS = 'jay@sillaglobal.com, DR_K_EMAIL';
 
 const TAB = 'Leads';
 const LISTS = 'Lists';
@@ -112,7 +115,8 @@ function doPost(e) {
 }
 
 function alert_(props, r, routing) {
-  const to = (routing === 'Restricted' && props.getProperty('RESTRICTED_TO')) || props.getProperty('ALERT_TO');
+  const valid = list => (list || '').split(',').map(x => x.trim()).filter(x => /^\S+@\S+\.\S+$/.test(x)).join(',');
+  const to = (routing === 'Restricted' && valid(RESTRICTED_EMAILS)) || valid(props.getProperty('ALERT_TO'));
   if (!to) return;
   const subject = (routing === 'Restricted' ? '[Restricted] ' : '') + 'Silla Green enquiry ' + r['Ref'] + ': ' + (r['Organisation'] || r['Name']);
   const body = [
@@ -123,7 +127,9 @@ function alert_(props, r, routing) {
     '', 'Source: ' + [r['utm_source'], r['utm_campaign'], r['utm_content']].filter(String).join(' / ') + ' · ' + (r['Referrer'] || 'direct'),
     'Sheet: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl()
   ].join('\n');
-  MailApp.sendEmail({ to: to, subject: subject, body: body, replyTo: r['Email'] || undefined });
+  // An alert that fails to send must never lose the lead: the row is already written.
+  try { MailApp.sendEmail({ to: to, subject: subject, body: body, replyTo: r['Email'] || undefined }); }
+  catch (err) { console.error('Alert email failed: ' + err); }
 }
 
 // Text that starts with = + - @ is written as text, never run as a formula.
