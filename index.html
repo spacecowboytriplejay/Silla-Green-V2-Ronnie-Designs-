@@ -324,6 +324,15 @@ form.enq{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1f
 .f select option{background:#151412;color:var(--ink)}
 .f textarea{min-height:120px;resize:vertical}
 .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--gold);outline:none}
+.f label em{font-style:normal;font-weight:500;letter-spacing:.06em;text-transform:none;color:var(--dim);margin-left:6px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ck{flex-direction:row;align-items:flex-start;gap:12px;font-size:14.5px;line-height:1.55;color:var(--mute);cursor:pointer}
+.ck input{width:20px;height:20px;min-height:0;padding:0;border:0;margin:2px 0 0;accent-color:#D6B261;flex:none}
+.ck a{color:var(--gold2)}
+.fmsg{grid-column:1/-1;font-size:15px;color:var(--mute)}
+.fmsg.ok{color:var(--ink);border-left:2px solid var(--gold);padding-left:14px}
+.fmsg.ok b{color:var(--gold)}
+form.enq.sent .f,form.enq.sent .ck{display:none}
 .fmsg{grid-column:1/-1;font-size:15px;color:var(--teal2);min-height:1.4em}
 .disc{margin-top:36px;color:var(--dim);font-size:13.5px;max-width:52ch}
 
@@ -788,12 +797,17 @@ footer{border-top:1px solid var(--hair);background:#070706;padding:56px 0 34px}
         <div class="f"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
         <div class="f"><label for="f-org">Organisation</label><input id="f-org" name="org" autocomplete="organization"></div>
         <div class="f"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="f-phone">Phone or WhatsApp <em>optional</em></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
         <div class="f"><label for="f-type">Enquiry</label>
           <select id="f-type" name="type">
             <option>EV bus programmes</option><option>Taxi rank electrification</option><option>Freight and logistics fleets</option><option>Yellow machines</option><option>Depot, corridor and site hubs</option><option>Solar and storage</option><option>Partnership or project finance</option><option>Something else</option>
           </select></div>
+        <div class="f"><label for="f-fleet">Fleet size <em>optional</em></label>
+          <select id="f-fleet" name="fleet"><option value="">Not sure yet</option><option>1-10</option><option>11-50</option><option>51-200</option><option>200+</option></select></div>
         <div class="f w"><label for="f-msg">Message</label><textarea id="f-msg" name="msg" required></textarea></div>
-        <div class="f w sub"><button class="btn solid" type="submit">Write to us <svg class="i"><use href="#i-arrow"/></svg></button><span>Opens your email app, addressed to info@sillaglobal.com.</span></div>
+        <div class="hp" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+        <label class="f w ck"><input type="checkbox" id="f-ok" name="consent" required><span>I agree that Silla Green may use these details to respond to my enquiry, as set out in the <a href="/privacy">privacy notice</a>.</span></label>
+        <div class="f w sub"><button class="btn solid" type="submit">Send enquiry <svg class="i"><use href="#i-arrow"/></svg></button><span>We reply within one business day.</span></div>
         <p class="fmsg" id="fmsg" role="status"></p>
       </form>
     </div>
@@ -808,7 +822,7 @@ footer{border-top:1px solid var(--hair);background:#070706;padding:56px 0 34px}
       <div><h4>Explore</h4><ul><li><a href="#about">About</a></li><li><a href="#approach">Platform</a></li><li><a href="#services">Services</a></li><li><a href="#pilot">N1 Pilot</a></li><li><a href="#leadership">Leadership</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="mailto:info@sillaglobal.com">info@sillaglobal.com</a></li><li><a href="tel:+27607309226">+27 60 730 9226</a></li><li>12 North Road, Dunkeld West, Johannesburg, 2196</li></ul></div>
     </div>
-    <div class="fbot"><span>© 2026 Silla Green (Pty) Ltd · <a href="https://www.sillaglobal.com">sillaglobal.com</a></span><span>Background texture: <a href="https://www.vecteezy.com">Vecteezy.com</a></span></div>
+    <div class="fbot"><span>© 2026 Silla Green (Pty) Ltd · <a href="https://www.sillaglobal.com">sillaglobal.com</a> · <a href="/privacy">Privacy</a></span><span>Background texture: <a href="https://www.vecteezy.com">Vecteezy.com</a></span></div>
   </div>
 </footer>
 
@@ -870,13 +884,26 @@ footer{border-top:1px solid var(--hair);background:#070706;padding:56px 0 34px}
 
   // enquiry form: composes an email, sends nothing itself
   const form=document.getElementById('enq'), msg=document.getElementById('fmsg');
-  form.addEventListener('submit',e=>{
+  const t0=Date.now();
+  const utmKeys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+  try{const q=new URLSearchParams(location.search);if(utmKeys.some(k=>q.get(k))&&!sessionStorage.getItem('sg_utm')){sessionStorage.setItem('sg_utm',JSON.stringify(Object.fromEntries(utmKeys.map(k=>[k,q.get(k)||'']))))}if(!sessionStorage.getItem('sg_ref'))sessionStorage.setItem('sg_ref',document.referrer||'')}catch(_){}
+  const mailto=d=>{const body=`${d.msg}\n\n${d.name}${d.org?'\n'+d.org:''}\n${d.email}${d.phone?'\n'+d.phone:''}`;location.href=`mailto:info@sillaglobal.com?subject=${encodeURIComponent('Silla Green enquiry: '+d.type)}&body=${encodeURIComponent(body)}`};
+  form.addEventListener('submit',async e=>{
     e.preventDefault();
     const d=Object.fromEntries(new FormData(form));
+    msg.className='fmsg';
     if(!d.name.trim()||!/^\S+@\S+\.\S+$/.test(d.email)||!d.msg.trim()){msg.textContent='Please add your name, a valid email address and a message.';return}
-    const body=`${d.msg}\n\n${d.name}${d.org?'\n'+d.org:''}\n${d.email}`;
-    location.href=`mailto:info@sillaglobal.com?subject=${encodeURIComponent('Silla Green enquiry: '+d.type)}&body=${encodeURIComponent(body)}`;
-    msg.textContent='Your email app should open with this message ready to send. If it does not, write to info@sillaglobal.com or call +27 60 730 9226.';
+    if(!document.getElementById('f-ok').checked){msg.textContent='Please tick the consent box so we can respond to you.';return}
+    let utm={},ref='';try{utm=JSON.parse(sessionStorage.getItem('sg_utm')||'{}');ref=sessionStorage.getItem('sg_ref')||''}catch(_){}
+    const btn=form.querySelector('button[type=submit]');btn.disabled=true;msg.textContent='Sending...';
+    const payload={...d,consent:true,t0,page:location.pathname+location.hash,referrer:ref,...utm};
+    try{
+      const r=await fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      const out=await r.json().catch(()=>({}));
+      if(r.ok&&out.ok){form.classList.add('sent');msg.className='fmsg ok';msg.innerHTML='';const t=document.createElement('span');t.append('Thank you. Your enquiry is in, reference ');const b=document.createElement('b');b.textContent=out.ref;t.append(b,'. We will reply within one business day.');msg.append(t);form.querySelector('.sub').style.display='none';return}
+      if(out.fallback){mailto(d);msg.textContent='Your email app should open with this message ready to send. If it does not, write to info@sillaglobal.com or call +27 60 730 9226.';btn.disabled=false;return}
+      msg.textContent=out.error==='consent_required'?'Please tick the consent box so we can respond to you.':'Please check your details and try again.';btn.disabled=false;
+    }catch(_){mailto(d);msg.textContent='Your email app should open with this message ready to send. If it does not, write to info@sillaglobal.com or call +27 60 730 9226.';btn.disabled=false}
   });
 }
 </script>
