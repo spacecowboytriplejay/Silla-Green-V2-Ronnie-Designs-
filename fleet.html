@@ -199,12 +199,15 @@ footer a{text-decoration:none;color:var(--mute)}
       <div class="d"><span class="cap">Diesel today</span><b id="rDiesel">R 0</b></div>
       <div class="e"><span class="cap">Electric</span><b id="rElec">R 0</b></div>
     </div>
+    <p class="note" id="rMonth" style="margin:-8px 0 18px"></p>
     <p class="cap">Ready to switch on depot charging</p>
     <div class="bar"><i id="rBar" style="width:0"></i></div>
     <p id="rReady" style="font-size:14.5px"></p>
     <div class="kv" id="rKv"></div>
     <p class="empty" id="rEmpty">Add vehicles in step 1 to see your numbers.</p>
     <a class="btn solid" href="#plan">Get my fleet transition plan <svg class="i"><use href="#i-arrow"/></svg></a>
+    <button class="btn" type="button" id="share" style="width:100%;margin-top:10px">Copy a link to this estimate</button>
+    <input id="shareUrl" readonly aria-label="Link to this estimate" style="display:none;margin-top:10px;font-size:13px">
     <p class="note">An estimate of energy costs only, from the assumptions below. Your plan uses your actual routes, duty cycles and tariffs, and adds vehicles, maintenance and financing.</p>
   </aside>
 </section>
@@ -222,7 +225,11 @@ footer a{text-decoration:none;color:var(--mute)}
       <div class="f"><label for="f-org">Company</label><input id="f-org" name="org" autocomplete="organization" required></div>
       <div class="f"><label for="f-mail">Work email</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
       <div class="f"><label for="f-phone">Phone or WhatsApp</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
-      <div class="f"><label for="f-where">Where you operate</label><input id="f-where" name="where" placeholder="Country, province or main routes"></div>
+      <div class="f"><label for="f-pref">Best way to reach you</label>
+        <select id="f-pref" name="pref"><option>WhatsApp</option><option>Email</option><option>Phone call</option></select></div>
+      <div class="f"><label for="f-country">Country</label><input id="f-country" name="country" autocomplete="country-name" placeholder="e.g. South Africa"></div>
+      <div class="f"><label for="f-depot-town">Depot town or city</label><input id="f-depot-town" name="depotTown" placeholder="Where your vehicles sleep"></div>
+      <div class="f w"><label for="f-route">Main route <em>from and to, with the road if you know it</em></label><input id="f-route" name="route" placeholder="e.g. Johannesburg to Durban, N3"></div>
       <div class="f"><label for="f-op">Your operation</label>
         <select id="f-op" name="op"><option>Public transport</option><option>Minibus taxi association</option><option>Freight and logistics</option><option>Mining and heavy equipment</option><option>Municipality or government fleet</option><option>Corporate fleet</option><option>Other</option></select></div>
       <div class="f"><label for="f-when">When you want to start</label>
@@ -240,6 +247,7 @@ footer a{text-decoration:none;color:var(--mute)}
         <select id="f-buy" name="buy"><option>Not sure yet</option><option>Buy outright</option><option>Finance or lease</option><option>Pay per kilometre or per kWh</option></select></div>
       <div class="f"><label for="f-depot">Do you own or lease your depot?</label>
         <select id="f-depot" name="depot"><option>Own</option><option>Lease</option><option>No fixed depot</option><option>Not sure</option></select></div>
+      <label class="f w ck"><input type="checkbox" id="f-hub" name="hub" checked><span><b style="color:var(--ink)">Count my fleet toward a shared charging hub on my route.</b> Hubs are built where enough fleets need them. Operators on the same corridor share the infrastructure, so it comes sooner and costs each of them less. This is not a commitment.</span></label>
       <div class="f w"><label for="f-msg">Anything else about your routes <em>optional</em></label><textarea id="f-msg" name="extra" placeholder="Depot locations, route lengths, shifts, gradients, equipment."></textarea></div>
       <div class="hp" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
       <label class="f w ck"><input type="checkbox" id="f-ok" required><span>I agree that Silla Green may use these details and my fleet estimate to prepare my plan and respond to me, as set out in the <a href="/privacy">privacy notice</a>.</span></label>
@@ -254,7 +262,8 @@ footer a{text-decoration:none;color:var(--mute)}
         <tr><th>Vehicle</th><th>Diesel</th><th>Electric</th><th>Typical range</th></tr>
         <tbody id="assume"></tbody>
       </table>
-      <p style="margin-top:12px">Starting prices: 50ppm diesel was trading above R31 a litre in South Africa through the second half of 2026. Grid electricity reflects Eskom's 2026/27 tariffs plus network and demand charges, which vary by site. Solar and storage is an indicative delivered cost. Emissions use 2.68 kg CO2 per litre of diesel and 0.95 kg CO2 per grid kWh. Electric vehicles use roughly three to four times less energy than diesel at highway speeds, and more at low urban speeds.</p>
+      <p style="margin-top:12px">Starting prices: 50ppm diesel was trading above R31 a litre in South Africa through the second half of 2026. Grid electricity reflects Eskom's 2026/27 tariffs plus network and demand charges, which vary by site. Solar and storage is an indicative delivered cost. Emissions use 2.68 kg CO2 per litre of diesel and 0.95 kg CO2 per grid kWh. Electric vehicles use roughly three to four times less energy than diesel at highway speeds, and more at low urban speeds. Fixed-price, grid-independent charging is the share supplied by on-site solar and storage under a contracted rate.</p>
+      <p style="margin-top:12px">When you use the planner we record the fleet details and prices you enter, with your approximate country and region, but not your name or contact details, to understand where fleets are ready to go electric. See the <a href="/privacy" style="color:var(--gold2)">privacy notice</a>.</p>
     </details>
   </div>
 </section>
@@ -313,13 +322,53 @@ footer a{text-decoration:none;color:var(--mute)}
     $('rPct').textContent=has&&dieselCost>0?(save>=0?`${Math.round(save/dieselCost*100)}% lower energy cost${scale!==1?', matched to your fuel bill':''}. Over ten years at today's prices: ${fmt(save*10,cur)}.`:'At these prices electric costs more to run. Check your tariff and solar share.'):'';
     const pr=has?ready/n:0; $('rBar').style.width=(pr*100)+'%';
     $('rReady').textContent=has?`${ready} of ${n} vehicles (${Math.round(pr*100)}%) on today's technology.${far.length?` Your ${far.length>1?far.slice(0,-1).join(', ')+' and '+far.at(-1):far[0]} run further than one charge comfortably covers, so they need charging along the route: the corridor hubs Silla Green builds.`:''}`:'';
-    $('rKv').innerHTML=has?`<span>Energy needed a day</span><b>${kfmt(daily)} kWh</b>
+    $('rMonth').textContent=has&&save>0?`About ${fmt(save/12,cur)} a month back in the business.`:'';
+    $('rKv').innerHTML=has?`<span>Each 1.00 rise in the diesel price costs you</span><b>${fmt(L,cur)} a year</b>
+      <span>Fixed-price, grid-independent charging</span><b>${Math.round(s*100)}%</b>
+      <span>Energy needed a day</span><b>${kfmt(daily)} kWh</b>
       <span>Depot charging, overnight</span><b>${kfmt(depotKw)} kW</b>
       <span>Solar to cover ${Math.round(s*100)}%</span><b>${kfmt(kwp)} kWp</b>
       <span>Storage to charge at night</span><b>${kfmt(stor)} kWh</b>
       <span>CO2 avoided a year</span><b>${kfmt(Math.max(co2,0))} t</b>`:'';
     last={cur,days,dp,gp,sp,s,bill,n,ready,L,kWall,dieselCost,elecCost,save,co2,daily,depotKw,kwp,stor,scale};
+    writeHash(); queueSignal();
   }
+
+  // shareable estimate: state lives in the URL hash
+  const IDS=['cur','days','diesel','grid','solarp','bill','solar'];
+  let hydrating=false;
+  function writeHash(){if(hydrating)return;
+    const f=V.filter(v=>st[v.id].n).map(v=>`${v.id}:${st[v.id].n}:${st[v.id].km}`).join(',');
+    const q=new URLSearchParams();if(f)q.set('f',f);IDS.forEach(id=>{const x=$(id).value;if(x!=='')q.set(id,x)});
+    history.replaceState(null,'',location.pathname+location.search+(f?'#'+q.toString():''))}
+  function readHash(){if(location.hash.length<3)return;const q=new URLSearchParams(location.hash.slice(1));hydrating=true;
+    IDS.forEach(id=>{if(q.has(id))$(id).value=q.get(id)});
+    (q.get('f')||'').split(',').forEach(t=>{const [id,n,km]=t.split(':');const v=V.find(x=>x.id===id);if(!v)return;
+      const row=$('v-'+id),rng=row.querySelector('.km input');st[id].km=Math.max(20,Math.min(v.max,+km||v.km));rng.value=st[id].km;row.querySelector('.km output').textContent=st[id].km+' km';
+      const num=row.querySelector('.cnt input');num.value=Math.max(0,Math.min(99999,+n||0));num.dispatchEvent(new Event('input'))});
+    hydrating=false}
+  $('share').addEventListener('click',async()=>{
+    const u=location.origin+'/fleet?utm_source=shared_estimate&utm_medium=referral'+location.hash;
+    try{await navigator.clipboard.writeText(u);$('share').textContent='Link copied. Send it to your team.'}
+    catch(_){const i=$('shareUrl');i.style.display='block';i.value=u;i.select();$('share').textContent='Copy this link'}
+  });
+
+  // anonymous demand signal: fleet mix and region, never name or contact details
+  const sid=(()=>{try{let x=sessionStorage.getItem('sg_fleet_sid');if(!x){x=Math.random().toString(36).slice(2,10)+Date.now().toString(36);sessionStorage.setItem('sg_fleet_sid',x)}return x}catch(_){return Math.random().toString(36).slice(2,12)}})();
+  let sigTimer=null,lastSig='',sent=0;
+  function sigBody(){const r=last;let utm={};try{utm=JSON.parse(sessionStorage.getItem('sg_utm')||'{}')}catch(_){}
+    let refHost='';try{refHost=document.referrer?new URL(document.referrer).hostname:''}catch(_){}
+    return {session:sid,cur:r.cur,days:r.days,dp:r.dp,gp:r.gp,sp:r.sp,s:r.s,bill:r.bill,
+      fleet:Object.fromEntries(V.map(v=>[v.id,{n:st[v.id].n,km:st[v.id].km}])),
+      save:Math.round(r.save),pct:r.dieselCost>0?Math.round(r.save/r.dieselCost*100):0,ready:r.n?+(r.ready/r.n).toFixed(3):0,
+      daily:Math.round(r.daily),depotKw:Math.round(r.depotKw),kwp:Math.round(r.kwp),stor:Math.round(r.stor),co2:Math.round(r.co2),
+      page:'/fleet',utm_source:utm.utm_source||'',utm_medium:utm.utm_medium||'',utm_campaign:utm.utm_campaign||'',ref:refHost}}
+  function sendSignal(){sigTimer=null;if(!last||!last.n||sent>=25)return;const b=JSON.stringify(sigBody());if(b===lastSig)return;lastSig=b;sent++;
+    fetch('/api/signal',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:b}).catch(()=>{})}
+  function queueSignal(){if(hydrating)return;clearTimeout(sigTimer);sigTimer=setTimeout(sendSignal,4000)}
+  addEventListener('pagehide',()=>{if(sigTimer){clearTimeout(sigTimer);sendSignal()}});
+
+  readHash();
   calc();
 
   // lead capture: same pipe as the main site (form, consent, Apps Script, sheet)
@@ -332,21 +381,23 @@ footer a{text-decoration:none;color:var(--mute)}
   const summary=d=>{const r=last,c=r.cur;const fleet=V.filter(v=>st[v.id].n).map(v=>`${st[v.id].n} x ${v.nm} @ ${st[v.id].km} km/day`).join('; ')||'none entered';
     const pri=[...document.querySelectorAll('#f-pri input:checked')].map(i=>i.value).join(', ')||'not given';
     return [`FLEET TRANSITION PLAN REQUEST`,
-      `Role: ${d.role||'-'} | Operates: ${d.where||'-'} | Operation: ${d.op}`,
+      `Role: ${d.role||'-'} | Operation: ${d.op} | Reach by: ${d.pref}`,
+      `Country: ${d.country||'-'} | Depot: ${d.depotTown||'-'} | Route: ${d.route||'-'}`,
+      `Shared corridor hub: ${$('f-hub').checked?'YES, count this fleet':'no'}`,
       `Start: ${d.when} | Funding: ${d.buy} | Depot: ${d.depot}`,
       `Priorities: ${pri}`,
       `Fleet: ${fleet} | ${r.days} days/yr`,
       `Prices (${c}): diesel ${r.dp}/L, grid ${r.gp}/kWh, solar ${r.sp}/kWh, solar share ${Math.round(r.s*100)}%${r.bill?`, monthly fuel bill ${r.bill}`:''}`,
       `Estimate: diesel ${fmt(r.dieselCost,c)}/yr vs electric ${fmt(r.elecCost,c)}/yr, saving ${fmt(r.save,c)}/yr`,
       `Ready on depot charging: ${r.ready}/${r.n} | ${kfmt(r.daily)} kWh/day | depot ${kfmt(r.depotKw)} kW | solar ${kfmt(r.kwp)} kWp | storage ${kfmt(r.stor)} kWh | CO2 avoided ${kfmt(r.co2)} t/yr`,
-      d.extra?`Notes: ${d.extra}`:''].filter(Boolean).join('\n')};
+      d.extra?`Notes: ${d.extra}`:'',`Planner session: ${sid}`].filter(Boolean).join('\n')};
   form.addEventListener('submit',async e=>{
     e.preventDefault();
     const d=Object.fromEntries(new FormData(form)); msg.className='fmsg';
     if(!d.name.trim()||!d.org.trim()||!/^\S+@\S+\.\S+$/.test(d.email)){msg.textContent='Please add your name, company and a valid email address.';return}
     if(!$('f-ok').checked){msg.textContent='Please tick the consent box so we can prepare your plan.';return}
     let utm={},ref='';try{utm=JSON.parse(sessionStorage.getItem('sg_utm')||'{}');ref=sessionStorage.getItem('sg_ref')||''}catch(_){}
-    const body={name:d.name,org:d.org,email:d.email,phone:d.phone||'',type:typeFor(),fleet:bucket(last.n),msg:summary(d),website:d.website||'',consent:true,t0,page:'/fleet',referrer:ref,...utm};
+    const body={name:d.name,org:d.org,email:d.email,phone:d.phone||'',type:typeFor(),fleet:bucket(last.n),msg:summary(d),website:d.website||'',consent:true,t0,page:'/fleet',referrer:ref,session:sid,...utm};
     const btn=form.querySelector('button[type=submit]');btn.disabled=true;msg.textContent='Sending...';
     const mailto=()=>{location.href=`mailto:info@sillaglobal.com?subject=${encodeURIComponent('Fleet transition plan: '+d.org)}&body=${encodeURIComponent(body.msg+'\n\n'+d.name+'\n'+d.email+(d.phone?'\n'+d.phone:''))}`};
     try{
