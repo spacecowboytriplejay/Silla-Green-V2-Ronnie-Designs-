@@ -3,4 +3,5 @@
   <url><loc>https://www.sillagreen.com/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://www.sillagreen.com/links</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.sillagreen.com/privacy</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://www.sillagreen.com/fleet</loc></url>
 </urlset>
