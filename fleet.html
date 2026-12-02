@@ -300,9 +300,9 @@ footer a{text-decoration:none;color:var(--mute)}
   function calc(){
     const cur=$('cur').value, days=Math.max(1,+$('days').value||300), dp=+$('diesel').value||0, gp=+$('grid').value||0, sp=+$('solarp').value||0;
     const s=(+$('solar').value||0)/100; $('solarOut').textContent=Math.round(s*100)+'%';
-    let L=0,K=0,n=0,ready=0,longest=null;
+    let L=0,K=0,n=0,ready=0;const far=[];
     V.forEach(v=>{const x=st[v.id];if(!x.n)return;n+=x.n;const km=x.n*x.km*days;L+=km*v.l/100;K+=km*v.e;
-      if(x.km<=v.r*0.8)ready+=x.n;else if(!longest||x.km/v.r>longest.k)longest={k:x.km/v.r,nm:v.nm.toLowerCase()}});
+      if(x.km<=v.r*0.8)ready+=x.n;else far.push(v.nm.toLowerCase())});
     const bill=+$('bill').value||0; let scale=1;
     if(bill>0&&L>0&&dp>0){scale=(bill*12)/(L*dp);L*=scale;K*=scale}
     const kWall=K/0.9, dieselCost=L*dp, elecCost=kWall*(s*sp+(1-s)*gp), save=dieselCost-elecCost;
@@ -312,7 +312,7 @@ footer a{text-decoration:none;color:var(--mute)}
     $('rDiesel').textContent=fmt(dieselCost,cur); $('rElec').textContent=fmt(elecCost,cur);
     $('rPct').textContent=has&&dieselCost>0?(save>=0?`${Math.round(save/dieselCost*100)}% lower energy cost${scale!==1?', matched to your fuel bill':''}. Over ten years at today's prices: ${fmt(save*10,cur)}.`:'At these prices electric costs more to run. Check your tariff and solar share.'):'';
     const pr=has?ready/n:0; $('rBar').style.width=(pr*100)+'%';
-    $('rReady').textContent=has?`${ready} of ${n} vehicles (${Math.round(pr*100)}%) on today's technology.${longest?` Your ${longest.nm} run further than one charge comfortably covers, so they need charging along the route: the corridor hubs Silla Green builds.`:''}`:'';
+    $('rReady').textContent=has?`${ready} of ${n} vehicles (${Math.round(pr*100)}%) on today's technology.${far.length?` Your ${far.length>1?far.slice(0,-1).join(', ')+' and '+far.at(-1):far[0]} run further than one charge comfortably covers, so they need charging along the route: the corridor hubs Silla Green builds.`:''}`:'';
     $('rKv').innerHTML=has?`<span>Energy needed a day</span><b>${kfmt(daily)} kWh</b>
       <span>Depot charging, overnight</span><b>${kfmt(depotKw)} kW</b>
       <span>Solar to cover ${Math.round(s*100)}%</span><b>${kfmt(kwp)} kWp</b>
