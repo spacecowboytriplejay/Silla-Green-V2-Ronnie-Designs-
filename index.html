@@ -470,6 +470,7 @@ footer{border-top:1px solid var(--hair);background:#070706;padding:56px 0 34px}
       <a href="#pilot">N1 Pilot</a>
       <a href="#roadmap">Roadmap</a>
       <a href="#leadership">Leadership</a>
+      <a href="/fleet">Fleet savings</a>
       <a href="#contact">Contact</a>
     </nav>
     <a class="btn solid hcta" href="#contact">Start a project</a>
@@ -487,8 +488,8 @@ footer{border-top:1px solid var(--hair);background:#070706;padding:56px 0 34px}
     <h1 id="h1">Moving Southern Africa <b>to electric.</b></h1>
     <p class="hlead rv" style="--d:.7s">Silla Green brings the vehicles, machines, charging and clean energy that move Southern Africa’s people, freight and heavy equipment to electric.</p>
     <div class="ctas rv" style="--d:.9s">
-      <a class="btn solid" href="#contact">Start a project <svg class="i"><use href="#i-arrow"/></svg></a>
-      <a class="btn ghost" href="#pilot">See the N1 pilot</a>
+      <a class="btn solid" href="/fleet">See what your fleet saves <svg class="i"><use href="#i-arrow"/></svg></a>
+      <a class="btn ghost" href="#contact">Start a project</a>
     </div>
   </div>
   <div class="hfacts">
@@ -847,7 +848,7 @@ footer{border-top:1px solid var(--hair);background:#070706;padding:56px 0 34px}
 
   const links=[...nav.querySelectorAll('a')];
   const navObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-  links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)navObs.observe(s)});
+  links.forEach(a=>{const h=a.getAttribute('href');if(!h.startsWith('#'))return;const s=document.querySelector(h);if(s)navObs.observe(s)});
 
   // scroll-linked: parallax, step rail, roadmap rail
   const par=[...document.querySelectorAll('[data-par]')];

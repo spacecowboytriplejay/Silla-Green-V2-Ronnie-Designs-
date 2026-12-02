@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fleet Transition Planner · Silla Green</title>
+<meta name="description" content="See what your fleet saves on electric and how much of it can switch today. Then get a fleet blueprint built for your routes by Silla Green.">
+<link rel="canonical" href="https://www.sillagreen.com/fleet">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Silla Green">
+<meta property="og:title" content="See what your fleet saves on electric">
+<meta property="og:description" content="Fleet Transition Planner for buses, taxis, trucks and vans. See your saving in under a minute.">
+<meta property="og:url" content="https://www.sillagreen.com/fleet">
+<meta property="og:image" content="https://www.sillagreen.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bk:#0b0a09;--panel:#121110;--raised:#1c1b19;--gold:#D6B261;--gold2:#EBD08F;--gold3:#9c7c37;--teal:#2DB3A2;--teal2:#64d2c2;
+  --ink:#F4F2ED;--soft:#dcd7ce;--mute:#B9B4AA;--dim:#86817a;--hair:rgba(214,178,97,.32);--line:rgba(255,255,255,.1);
+  --max:1180px;--pad:max(5vw,20px);color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bk);color:var(--ink);font:400 16px/1.6 Raleway,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums tabular-nums}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:#0b0a09 url(/img/black.jpg) center/cover no-repeat}
+main,header,footer{position:relative;z-index:1}
+a{color:inherit}
+p{margin:0}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.eye{display:flex;align-items:center;gap:14px;margin:0 0 18px;color:var(--teal);font-weight:700;font-size:12px;letter-spacing:.32em;text-transform:uppercase}
+.eye::before{content:"";width:32px;height:1.5px;background:var(--gold);flex:none}
+h1,h2,h3{margin:0;font-weight:300;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,72px);line-height:1;text-transform:uppercase;letter-spacing:-.015em}
+h2{font-size:clamp(26px,3.4vw,40px);line-height:1.08;text-transform:uppercase}
+h1 b,h2 b{font-weight:800;color:var(--gold)}
+header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(10,9,8,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--hair)}
+.hbar{display:flex;align-items:center;gap:20px;height:72px;max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.brand img{height:24px;width:auto;display:block}
+.hlink{margin-left:auto;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--soft)}
+.hlink:hover{color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 26px;font:700 12.5px/1 Raleway,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border:1px solid var(--gold);color:var(--gold2);background:transparent;cursor:pointer;transition:filter .3s,background .3s}
+.btn.solid{color:#17120a;border:0;background:var(--gold)}
+.btn.solid:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.55;cursor:default}
+.hero{padding:132px 0 48px}
+.hero .lead{max-width:60ch;margin-top:22px;font-size:18px;font-weight:300;color:var(--soft)}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-size:13px;color:var(--mute)}
+.hero .meta span{display:inline-flex;align-items:center;gap:8px}
+.hero .meta span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:start;padding-bottom:64px}
+.card{background:rgba(18,17,16,.92);border:1px solid var(--line);padding:28px}
+.step{font-size:11.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.card h3{font-size:20px;font-weight:600;margin-bottom:6px}
+.card .hint{font-size:14px;color:var(--mute);margin-bottom:20px}
+.veh{display:grid;grid-template-columns:auto 1fr auto;gap:10px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.veh:first-of-type{border-top:0}
+.veh .ic{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--hair);color:var(--gold2)}
+.veh .nm{font-weight:600;font-size:15px}
+.veh .sub{font-size:12.5px;color:var(--dim)}
+.cnt{display:flex;align-items:center;border:1px solid #2c2a26}
+.cnt button{width:40px;height:40px;border:0;background:var(--raised);color:var(--ink);font:600 20px/1 Raleway,sans-serif;cursor:pointer}
+.cnt button:hover{color:var(--gold2)}
+.cnt input{width:62px;height:40px;border:0;background:transparent;color:var(--ink);text-align:center;font:600 16px Raleway,sans-serif}
+.km{grid-column:2/4;display:none;align-items:center;gap:14px;font-size:13px;color:var(--mute)}
+.veh.on .km{display:flex}
+.km input[type=range]{flex:1;accent-color:var(--gold)}
+.km output{min-width:92px;text-align:right;color:var(--ink);font-weight:600}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{display:flex;flex-direction:column;gap:7px}
+.f.w{grid-column:1/-1}
+label,.lab{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+label em,.lab em{font-style:normal;font-weight:400;letter-spacing:.02em;text-transform:none;color:var(--dim)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--raised);border:1px solid #2c2a26;border-radius:0;padding:12px 13px;outline:none;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:96px;resize:vertical}
+.res{position:sticky;top:96px}
+.big{font-size:clamp(34px,5vw,52px);font-weight:800;line-height:1;color:var(--gold2);letter-spacing:-.02em}
+.big small{font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0}
+.cap{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:20px 0}
+.vs div{background:var(--panel);padding:14px}
+.vs b{display:block;font-size:19px;font-weight:700;margin-top:2px}
+.vs .d b{color:#e8a27a}.vs .e b{color:var(--teal2)}
+.bar{height:10px;background:#2a2723;position:relative;margin:8px 0 4px}
+.bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--teal),var(--teal2));transition:width .4s}
+.kv{display:grid;grid-template-columns:1fr auto;gap:10px 16px;font-size:14.5px;padding-top:18px;border-top:1px solid var(--line);margin-top:18px}
+.kv span{color:var(--mute)}.kv b{font-weight:700;text-align:right}
+.note{font-size:12.5px;color:var(--dim);margin-top:16px}
+.empty{color:var(--mute);font-size:15px;padding:12px 0}
+.res .btn{width:100%;margin-top:22px}
+.plan{border-top:1px solid var(--hair);background:rgba(18,17,16,.94);padding:72px 0 88px}
+.plan .head{max-width:62ch;margin-bottom:34px}
+.plan .head p{color:var(--mute);margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #2c2a26;background:var(--raised);font-size:13.5px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--soft);cursor:pointer}
+.chips input{width:auto;accent-color:var(--gold);margin:0}
+.chips label:has(input:checked){border-color:var(--gold);color:var(--ink)}
+.ck{flex-direction:row;align-items:flex-start;gap:12px;font-size:14px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--mute)}
+.ck input{width:18px;height:18px;margin-top:2px;padding:0;accent-color:var(--gold);flex:none}
+.ck a{color:var(--gold2)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.subrow{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.subrow span{font-size:13px;color:var(--dim)}
+.fmsg{grid-column:1/-1;min-height:1.4em;font-size:14.5px;color:var(--gold2)}
+.fmsg.ok{color:var(--ink);font-size:17px}
+details{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;color:var(--mute);font-size:14px}
+summary{cursor:pointer;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:var(--soft)}
+details table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
+details td,details th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+details th{color:var(--soft);font-weight:700}
+.mbar{display:none}
+footer{border-top:1px solid var(--hair);padding:28px 0 96px;font-size:13px;color:var(--dim)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer a{text-decoration:none;color:var(--mute)}
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .res{position:static}
+  .mbar{display:flex;position:fixed;inset:auto 0 0;z-index:40;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom,0px));background:rgba(10,9,8,.95);border-top:1px solid var(--hair);backdrop-filter:blur(10px)}
+  .mbar .v{font-size:12px;color:var(--mute)}.mbar .v b{display:block;font-size:20px;color:var(--gold2)}
+  .mbar .btn{min-height:44px;padding:0 18px}
+}
+@media (max-width:560px){
+  .fields{grid-template-columns:1fr}
+  .card{padding:20px}
+  .hlink{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bus" viewBox="0 0 24 24"><path d="M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3M9 18h5"/><circle cx="7" cy="18" r="2"/><circle cx="16" cy="18" r="2"/></symbol>
+  <symbol id="i-van" viewBox="0 0 24 24"><path d="M3 17V8a2 2 0 0 1 2-2h9l5 5h1a2 2 0 0 1 2 2v4h-2M3 17h2M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M14 6v5h5"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header>
+  <div class="hbar">
+    <a class="brand" href="/" aria-label="Silla Green home"><img src="/img/logo-white.png" alt="Silla Green" width="1565" height="284"></a>
+    <a class="hlink" href="/">Main site</a>
+    <a class="btn solid" href="#plan" style="min-height:42px;padding:0 18px">Get my blueprint</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <p class="eye">Fleet Transition Planner</p>
+    <h1>See what your fleet <b>saves on electric.</b></h1>
+    <p class="lead">Add your vehicles and how far they run. See your saving and how much of your fleet can switch today, in under a minute. Then get a blueprint built for your routes.</p>
+    <p class="meta"><span>Buses, taxis, trucks, vans and cars</span><span>Prices you can edit</span><span>No sign-up to see results</span></p>
+  </div>
+</section>
+
+<section class="wrap grid">
+  <div>
+    <div class="card">
+      <p class="step">Step 1</p>
+      <h3>Your fleet</h3>
+      <p class="hint">Set how many of each vehicle you run, then their average distance per day.</p>
+      <div id="vehicles"></div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <p class="step">Step 2</p>
+      <h3>Your costs</h3>
+      <p class="hint">We start with current South African prices. Running elsewhere? Choose your currency and enter your own prices.</p>
+      <div class="fields">
+        <div class="f"><label for="cur">Currency</label>
+          <select id="cur"><option value="ZAR" selected>South African rand (R)</option><option value="USD">US dollar ($)</option><option value="BWP">Botswana pula (P)</option><option value="NAD">Namibian dollar (N$)</option><option value="KES">Kenyan shilling (KSh)</option><option value="NGN">Nigerian naira (₦)</option><option value="XXX">Other</option></select></div>
+        <div class="f"><label for="days">Operating days a year</label><input id="days" type="number" inputmode="numeric" min="50" max="366" value="300"></div>
+        <div class="f"><label for="diesel">Diesel price <em>per litre</em></label><input id="diesel" type="number" inputmode="decimal" step="0.01" min="0" value="32.00"></div>
+        <div class="f"><label for="grid">Electricity price <em>per kWh, your current tariff</em></label><input id="grid" type="number" inputmode="decimal" step="0.01" min="0" value="2.60"></div>
+        <div class="f"><label for="bill">Your monthly fuel bill <em>optional, sharpens the estimate</em></label><input id="bill" type="number" inputmode="numeric" min="0" placeholder="e.g. 450000"></div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="card res" id="results" aria-live="polite">
+    <p class="cap">Estimated annual energy saving</p>
+    <p class="big" id="rSave">R 0</p>
+    <p class="note" id="rPct" style="margin-top:8px"></p>
+    <div class="vs">
+      <div class="d"><span class="cap">Diesel today</span><b id="rDiesel">R 0</b></div>
+      <div class="e"><span class="cap">Electric</span><b id="rElec">R 0</b></div>
+    </div>
+    <p class="note" id="rMonth" style="margin:-8px 0 18px"></p>
+    <p class="cap">Ready to switch on depot charging</p>
+    <div class="bar"><i id="rBar" style="width:0"></i></div>
+    <p id="rReady" style="font-size:14.5px"></p>
+    <div class="kv" id="rKv"></div>
+    <p class="empty" id="rEmpty">Add vehicles in step 1 to see your numbers.</p>
+    <a class="btn solid" href="#plan">Get my fleet blueprint <svg class="i"><use href="#i-arrow"/></svg></a>
+    <button class="btn" type="button" id="share" style="width:100%;margin-top:10px">Copy a link to this estimate</button>
+    <input id="shareUrl" readonly aria-label="Link to this estimate" style="display:none;margin-top:10px;font-size:13px">
+    <p class="note">A conservative estimate of energy costs only, at your current electricity price. Your blueprint works from your actual routes and duty cycles, and shows how to bring your energy cost down further.</p>
+  </aside>
+</section>
+
+<section class="plan" id="plan">
+  <div class="wrap">
+    <div class="head">
+      <p class="eye">Your fleet blueprint</p>
+      <h2>Turn the estimate into <b>a blueprint for your routes.</b></h2>
+      <p>Your estimate comes with this request. It runs through Silla Global's intelligence platform, and our electrification engineers turn it into a blueprint for your fleet: which vehicles to switch first, the charging your routes need, and how to fund the move.</p>
+    </div>
+    <form id="enq" class="fields" novalidate>
+      <div class="f"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div class="f"><label for="f-role">Role</label><input id="f-role" name="role" autocomplete="organization-title" placeholder="e.g. Fleet manager, CEO, CFO"></div>
+      <div class="f"><label for="f-org">Company</label><input id="f-org" name="org" autocomplete="organization" required></div>
+      <div class="f"><label for="f-mail">Work email</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="f-phone">Phone or WhatsApp</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+      <div class="f"><label for="f-pref">Best way to reach you</label>
+        <select id="f-pref" name="pref"><option>WhatsApp</option><option>Email</option><option>Phone call</option></select></div>
+      <div class="f"><label for="f-country">Country</label><input id="f-country" name="country" autocomplete="country-name" placeholder="e.g. South Africa"></div>
+      <div class="f"><label for="f-depot-town">Depot town or city</label><input id="f-depot-town" name="depotTown" placeholder="Where your vehicles sleep"></div>
+      <div class="f w"><label for="f-route">Main route <em>from and to, with the road if you know it</em></label><input id="f-route" name="route" placeholder="e.g. Johannesburg to Durban, N3"></div>
+      <div class="f"><label for="f-op">Your operation</label>
+        <select id="f-op" name="op"><option>Public transport</option><option>Minibus taxi association</option><option>Freight and logistics</option><option>Mining and heavy equipment</option><option>Municipality or government fleet</option><option>Corporate fleet</option><option>Other</option></select></div>
+      <div class="f"><label for="f-when">When you want to start</label>
+        <select id="f-when" name="when"><option>Within 6 months</option><option>6 to 12 months</option><option>In the next 2 years</option><option>Exploring for now</option></select></div>
+      <div class="f w"><span class="lab">What matters most <em>choose any</em></span>
+        <div class="chips" id="f-pri">
+          <label><input type="checkbox" value="Cutting fuel cost">Cutting fuel cost</label>
+          <label><input type="checkbox" value="Power reliability for charging">Power reliability for charging</label>
+          <label><input type="checkbox" value="Range on my routes">Range on my routes</label>
+          <label><input type="checkbox" value="Upfront capital">Upfront capital</label>
+          <label><input type="checkbox" value="Emissions and ESG reporting">Emissions and ESG reporting</label>
+          <label><input type="checkbox" value="Driver and technician training">Driver and technician training</label>
+        </div></div>
+      <div class="f"><label for="f-buy">How you would prefer to fund it</label>
+        <select id="f-buy" name="buy"><option>Not sure yet</option><option>Buy outright</option><option>Finance or lease</option><option>Pay per kilometre or per kWh</option></select></div>
+      <div class="f"><label for="f-depot">Do you own or lease your depot?</label>
+        <select id="f-depot" name="depot"><option>Own</option><option>Lease</option><option>No fixed depot</option><option>Not sure</option></select></div>
+      <label class="f w ck"><input type="checkbox" id="f-hub" name="hub" checked><span><b style="color:var(--ink)">Count my fleet toward a shared charging hub on my route.</b> Hubs are built where enough fleets need them. Operators on the same corridor share the infrastructure, so it comes sooner and costs each of them less. This is not a commitment.</span></label>
+      <div class="f w"><label for="f-msg">Anything else about your routes <em>optional</em></label><textarea id="f-msg" name="extra" placeholder="Depot locations, route lengths, shifts, gradients, equipment."></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+      <label class="f w ck"><input type="checkbox" id="f-ok" required><span>I agree that Silla Green may use these details and my fleet estimate to prepare my blueprint and respond to me, as set out in the <a href="/privacy">privacy notice</a>.</span></label>
+      <div class="f w subrow"><button class="btn solid" type="submit">Send me my blueprint <svg class="i"><use href="#i-arrow"/></svg></button><span>We reply within one business day.</span></div>
+      <p class="fmsg" id="fmsg" role="status"></p>
+    </form>
+
+    <details>
+      <summary>How the estimate works</summary>
+      <p style="margin-top:12px">Energy cost only: diesel litres times your diesel price, against electricity at the wall (including about 10% charging losses) at your electricity price. Vehicles count as ready when their daily distance fits within 80% of a typical electric equivalent's range, charged overnight at the depot. Longer duty cycles need charging along the route. Where you enter a monthly fuel bill, distances are scaled so the diesel side matches it.</p>
+      <table>
+        <tr><th>Vehicle</th><th>Diesel</th><th>Electric</th><th>Typical range</th></tr>
+        <tbody id="assume"></tbody>
+      </table>
+      <p style="margin-top:12px">Starting prices: 50ppm diesel was trading above R31 a litre in South Africa through the second half of 2026. The electricity price reflects Eskom's 2026/27 tariffs plus network and demand charges, which vary by site. Electric vehicles use roughly three to four times less energy than diesel at highway speeds, and more at low urban speeds.</p>
+      <p style="margin-top:12px">When you use the planner we record the fleet details and prices you enter, with your approximate country and region, but not your name or contact details, to understand where fleets are ready to go electric. See the <a href="/privacy" style="color:var(--gold2)">privacy notice</a>.</p>
+    </details>
+  </div>
+</section>
+</main>
+
+<div class="mbar" aria-hidden="true"><div class="v">Annual saving<b id="mSave">R 0</b></div><a class="btn solid" href="#plan">Get my blueprint</a></div>
+
+<footer><div class="wrap"><span>© 2026 Silla Green (Pty) Ltd · A Silla Global company</span><span><a href="/">sillagreen.com</a> · <a href="/privacy">Privacy</a></span></div></footer>
+
+<script>
+{
+  const V=[
+    {id:'bus',  nm:'Buses',             sub:'60 to 65 seat',       ic:'i-bus',  l:35, e:1.10, r:280, km:220, max:600},
+    {id:'taxi', nm:'Minibus taxis',     sub:'14 to 22 seat',       ic:'i-van',  l:11, e:0.26, r:220, km:260, max:600},
+    {id:'lcv',  nm:'Vans and bakkies',  sub:'Up to 3.5 t',         ic:'i-van',  l:11, e:0.22, r:220, km:150, max:500},
+    {id:'rig',  nm:'Rigid trucks',      sub:'8 to 16 t',           ic:'i-truck',l:25, e:0.85, r:220, km:200, max:600},
+    {id:'hvy',  nm:'Truck-tractors',    sub:'34 to 56 t',          ic:'i-truck',l:40, e:1.50, r:300, km:450, max:1000},
+    {id:'car',  nm:'Cars and SUVs',     sub:'Pool and executive',  ic:'i-car',  l:8,  e:0.19, r:350, km:120, max:500}
+  ];
+  const SYM={ZAR:'R',USD:'$',BWP:'P',NAD:'N$',KES:'KSh',NGN:'₦',XXX:''};
+  const st=Object.fromEntries(V.map(v=>[v.id,{n:0,km:v.km}]));
+  const $=id=>document.getElementById(id);
+  const host=$('vehicles');
+  V.forEach(v=>{
+    const row=document.createElement('div');row.className='veh';row.id='v-'+v.id;
+    row.innerHTML=`<div class="ic"><svg class="i"><use href="#${v.ic}"/></svg></div>
+      <div><div class="nm">${v.nm}</div><div class="sub">${v.sub}</div></div>
+      <div class="cnt"><button type="button" aria-label="Fewer ${v.nm}" data-d="-1">−</button><input type="number" inputmode="numeric" min="0" value="0" aria-label="Number of ${v.nm}"><button type="button" aria-label="More ${v.nm}" data-d="1">+</button></div>
+      <div class="km"><span>km a day</span><input type="range" min="20" max="${v.max}" step="10" value="${v.km}" aria-label="Average km a day, ${v.nm}"><output>${v.km} km</output></div>`;
+    host.append(row);
+    const num=row.querySelector('.cnt input'), rng=row.querySelector('.km input'), out=row.querySelector('.km output');
+    const setN=n=>{n=Math.max(0,Math.min(99999,Math.round(+n||0)));st[v.id].n=n;num.value=n;row.classList.toggle('on',n>0);calc()};
+    row.querySelectorAll('.cnt button').forEach(b=>b.addEventListener('click',()=>setN(st[v.id].n+(+b.dataset.d)*(st[v.id].n>=20?5:1))));
+    num.addEventListener('input',()=>setN(num.value));
+    rng.addEventListener('input',()=>{st[v.id].km=+rng.value;out.textContent=rng.value+' km';calc()});
+  });
+  $('assume').innerHTML=V.map(v=>`<tr><td>${v.nm}</td><td>${v.l} L/100 km</td><td>${v.e.toFixed(2)} kWh/km</td><td>${v.r} km</td></tr>`).join('');
+  ['cur','days','diesel','grid','bill'].forEach(id=>$(id).addEventListener('input',calc));
+
+  const fmt=(x,cur)=>{const s=SYM[cur]??'';const n=Math.round(x).toLocaleString('en-ZA').replace(/,/g,' ');return (s?s+' ':'')+n};
+  const kfmt=x=>Math.round(x).toLocaleString('en-ZA').replace(/,/g,' ');
+  let last=null;
+  function calc(){
+    const cur=$('cur').value, days=Math.max(1,+$('days').value||300), dp=+$('diesel').value||0, gp=+$('grid').value||0, sp=0, s=0;
+    let L=0,K=0,n=0,ready=0;const far=[];
+    V.forEach(v=>{const x=st[v.id];if(!x.n)return;n+=x.n;const km=x.n*x.km*days;L+=km*v.l/100;K+=km*v.e;
+      if(x.km<=v.r*0.8)ready+=x.n;else far.push(v.nm.toLowerCase())});
+    const bill=+$('bill').value||0; let scale=1;
+    if(bill>0&&L>0&&dp>0){scale=(bill*12)/(L*dp);L*=scale;K*=scale}
+    const kWall=K/0.9, dieselCost=L*dp, elecCost=kWall*(s*sp+(1-s)*gp), save=dieselCost-elecCost;
+    const co2=(L*2.68-kWall*(1-s)*0.95)/1000, daily=kWall/days, depotKw=daily/8*1.15, kwp=daily*s/4.6, stor=daily*s;
+    const has=n>0; $('rEmpty').style.display=has?'none':'block'; $('rKv').style.display=has?'grid':'none';
+    $('rSave').textContent=fmt(Math.max(save,0),cur); $('mSave').textContent=fmt(Math.max(save,0),cur);
+    $('rDiesel').textContent=fmt(dieselCost,cur); $('rElec').textContent=fmt(elecCost,cur);
+    $('rPct').textContent=has&&dieselCost>0?(save>=0?`${Math.round(save/dieselCost*100)}% lower energy cost${scale!==1?', matched to your fuel bill':''}. Over ten years at today's prices: ${fmt(save*10,cur)}.`:'At these prices electric costs more to run. Check your electricity price.'):'';
+    const pr=has?ready/n:0; $('rBar').style.width=(pr*100)+'%';
+    $('rReady').textContent=has?`${ready} of ${n} vehicles (${Math.round(pr*100)}%) on today's technology.${far.length?` Your ${far.length>1?far.slice(0,-1).join(', ')+' and '+far.at(-1):far[0]} run further than one charge comfortably covers, so they need charging along the route: the corridor hubs Silla Green builds.`:''}`:'';
+    $('rMonth').textContent=has&&save>0?`About ${fmt(save/12,cur)} a month back in the business.`:'';
+    $('rKv').innerHTML=has?`<span>Diesel you stop buying</span><b>${kfmt(L)} litres a year</b>
+      <span>A 10% rise in diesel would cost you</span><b>${fmt(dieselCost*0.1,cur)} more a year</b>`:'';
+    last={cur,days,dp,gp,sp,s,bill,n,ready,L,kWall,dieselCost,elecCost,save,co2,daily,depotKw,kwp,stor,scale};
+    writeHash(); queueSignal();
+  }
+
+  // shareable estimate: state lives in the URL hash
+  const IDS=['cur','days','diesel','grid','bill'];
+  let hydrating=false;
+  function writeHash(){if(hydrating)return;
+    const f=V.filter(v=>st[v.id].n).map(v=>`${v.id}:${st[v.id].n}:${st[v.id].km}`).join(',');
+    const q=new URLSearchParams();if(f)q.set('f',f);IDS.forEach(id=>{const x=$(id).value;if(x!=='')q.set(id,x)});
+    history.replaceState(null,'',location.pathname+location.search+(f?'#'+q.toString():''))}
+  function readHash(){if(location.hash.length<3)return;const q=new URLSearchParams(location.hash.slice(1));hydrating=true;
+    IDS.forEach(id=>{if(q.has(id))$(id).value=q.get(id)});
+    (q.get('f')||'').split(',').forEach(t=>{const [id,n,km]=t.split(':');const v=V.find(x=>x.id===id);if(!v)return;
+      const row=$('v-'+id),rng=row.querySelector('.km input');st[id].km=Math.max(20,Math.min(v.max,+km||v.km));rng.value=st[id].km;row.querySelector('.km output').textContent=st[id].km+' km';
+      const num=row.querySelector('.cnt input');num.value=Math.max(0,Math.min(99999,+n||0));num.dispatchEvent(new Event('input'))});
+    hydrating=false}
+  $('share').addEventListener('click',async()=>{
+    const u=location.origin+'/fleet?utm_source=shared_estimate&utm_medium=referral'+location.hash;
+    try{await navigator.clipboard.writeText(u);$('share').textContent='Link copied. Send it to your team.'}
+    catch(_){const i=$('shareUrl');i.style.display='block';i.value=u;i.select();$('share').textContent='Copy this link'}
+  });
+
+  // anonymous demand signal: fleet mix and region, never name or contact details
+  const sid=(()=>{try{let x=sessionStorage.getItem('sg_fleet_sid');if(!x){x=Math.random().toString(36).slice(2,10)+Date.now().toString(36);sessionStorage.setItem('sg_fleet_sid',x)}return x}catch(_){return Math.random().toString(36).slice(2,12)}})();
+  let sigTimer=null,lastSig='',sent=0;
+  function sigBody(){const r=last;let utm={};try{utm=JSON.parse(sessionStorage.getItem('sg_utm')||'{}')}catch(_){}
+    let refHost='';try{refHost=document.referrer?new URL(document.referrer).hostname:''}catch(_){}
+    return {session:sid,cur:r.cur,days:r.days,dp:r.dp,gp:r.gp,sp:r.sp,s:r.s,bill:r.bill,
+      fleet:Object.fromEntries(V.map(v=>[v.id,{n:st[v.id].n,km:st[v.id].km}])),
+      save:Math.round(r.save),pct:r.dieselCost>0?Math.round(r.save/r.dieselCost*100):0,ready:r.n?+(r.ready/r.n).toFixed(3):0,
+      daily:Math.round(r.daily),depotKw:Math.round(r.depotKw),kwp:Math.round(r.kwp),stor:Math.round(r.stor),co2:Math.round(r.co2),
+      page:'/fleet',utm_source:utm.utm_source||'',utm_medium:utm.utm_medium||'',utm_campaign:utm.utm_campaign||'',ref:refHost}}
+  function sendSignal(){sigTimer=null;if(!last||!last.n||sent>=25)return;const b=JSON.stringify(sigBody());if(b===lastSig)return;lastSig=b;sent++;
+    fetch('/api/signal',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:b}).catch(()=>{})}
+  function queueSignal(){if(hydrating)return;clearTimeout(sigTimer);sigTimer=setTimeout(sendSignal,4000)}
+  addEventListener('pagehide',()=>{if(sigTimer){clearTimeout(sigTimer);sendSignal()}});
+
+  readHash();
+  calc();
+
+  // lead capture: same pipe as the main site (form, consent, Apps Script, sheet)
+  const form=$('enq'), msg=$('fmsg'), t0=Date.now();
+  const utmKeys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+  try{const q=new URLSearchParams(location.search);if(utmKeys.some(k=>q.get(k))&&!sessionStorage.getItem('sg_utm')){sessionStorage.setItem('sg_utm',JSON.stringify(Object.fromEntries(utmKeys.map(k=>[k,q.get(k)||'']))))}if(!sessionStorage.getItem('sg_ref'))sessionStorage.setItem('sg_ref',document.referrer||'')}catch(_){}
+  const typeFor=()=>{const op=$('f-op').value;if(/taxi/i.test(op))return'Taxi rank electrification';if(/Mining/.test(op))return'Yellow machines';if(/Public transport/.test(op))return'EV bus programmes';
+    const big=V.filter(v=>st[v.id].n).sort((a,b)=>st[b.id].n*b.l-st[a.id].n*a.l)[0];return!big?'Something else':big.id==='bus'?'EV bus programmes':big.id==='taxi'?'Taxi rank electrification':'Freight and logistics fleets'};
+  const bucket=n=>n<1?'':n<=10?'1-10':n<=50?'11-50':n<=200?'51-200':'200+';
+  const summary=d=>{const r=last,c=r.cur;const fleet=V.filter(v=>st[v.id].n).map(v=>`${st[v.id].n} x ${v.nm} @ ${st[v.id].km} km/day`).join('; ')||'none entered';
+    const pri=[...document.querySelectorAll('#f-pri input:checked')].map(i=>i.value).join(', ')||'not given';
+    return [`FLEET BLUEPRINT REQUEST`,
+      `Role: ${d.role||'-'} | Operation: ${d.op} | Reach by: ${d.pref}`,
+      `Country: ${d.country||'-'} | Depot: ${d.depotTown||'-'} | Route: ${d.route||'-'}`,
+      `Shared corridor hub: ${$('f-hub').checked?'YES, count this fleet':'no'}`,
+      `Start: ${d.when} | Funding: ${d.buy} | Depot: ${d.depot}`,
+      `Priorities: ${pri}`,
+      `Fleet: ${fleet} | ${r.days} days/yr`,
+      `Prices (${c}): diesel ${r.dp}/L, electricity ${r.gp}/kWh${r.bill?`, monthly fuel bill ${r.bill}`:''}`,
+      `Estimate: diesel ${fmt(r.dieselCost,c)}/yr vs electric ${fmt(r.elecCost,c)}/yr, saving ${fmt(r.save,c)}/yr`,
+      `Ready on depot charging: ${r.ready}/${r.n} | diesel avoided ${kfmt(r.L)} L/yr | internal sizing: ${kfmt(r.daily)} kWh/day, depot ${kfmt(r.depotKw)} kW`,
+      d.extra?`Notes: ${d.extra}`:'',`Planner session: ${sid}`].filter(Boolean).join('\n')};
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const d=Object.fromEntries(new FormData(form)); msg.className='fmsg';
+    if(!d.name.trim()||!d.org.trim()||!/^\S+@\S+\.\S+$/.test(d.email)){msg.textContent='Please add your name, company and a valid email address.';return}
+    if(!$('f-ok').checked){msg.textContent='Please tick the consent box so we can prepare your plan.';return}
+    let utm={},ref='';try{utm=JSON.parse(sessionStorage.getItem('sg_utm')||'{}');ref=sessionStorage.getItem('sg_ref')||''}catch(_){}
+    const body={name:d.name,org:d.org,email:d.email,phone:d.phone||'',type:typeFor(),fleet:bucket(last.n),msg:summary(d),website:d.website||'',consent:true,t0,page:'/fleet',referrer:ref,session:sid,...utm};
+    const btn=form.querySelector('button[type=submit]');btn.disabled=true;msg.textContent='Sending...';
+    const mailto=()=>{location.href=`mailto:info@sillaglobal.com?subject=${encodeURIComponent('Fleet blueprint: '+d.org)}&body=${encodeURIComponent(body.msg+'\n\n'+d.name+'\n'+d.email+(d.phone?'\n'+d.phone:''))}`};
+    try{
+      const r=await fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+      const out=await r.json().catch(()=>({}));
+      if(r.ok&&out.ok){msg.className='fmsg ok';msg.textContent='';const t=document.createElement('span');t.append('Thank you. Your blueprint request is in, reference ');const b=document.createElement('b');b.textContent=out.ref;t.append(b,'. An electrification engineer will be in touch within one business day.');msg.append(t);form.querySelector('.subrow').style.display='none';return}
+      if(out.fallback){mailto();msg.textContent='Your email app should open with your request ready to send. If it does not, write to info@sillaglobal.com.';btn.disabled=false;return}
+      msg.textContent='Please check your details and try again.';btn.disabled=false;
+    }catch(_){mailto();msg.textContent='Your email app should open with your request ready to send. If it does not, write to info@sillaglobal.com.';btn.disabled=false}
+  });
+}
+</script>
+</body>
+</html>

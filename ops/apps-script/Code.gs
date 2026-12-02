@@ -9,6 +9,13 @@
  * Script properties (Project Settings > Script properties):
  *   SHARED_SECRET   long random string, the same value as the Vercel env var
  *   ALERT_TO        comma-separated emails for every new enquiry
+ *   CONFIRM_LEADS   optional; set to yes to email Fleet Planner leads a copy
+ *                   of their estimate (sent from the account that owns this script)
+ *
+ * Signals tab: anonymous Fleet Transition Planner sessions (fleet mix, prices,
+ * country and region; no name or contact details). One row per session,
+ * updated as the visitor changes inputs. When that visitor sends a plan
+ * request, the Lead ref column links the session to the lead.
  *
  * Setup: paste this file, run setup() once, then Deploy > New deployment >
  * Web app, execute as Me, access Anyone. Copy the /exec URL.
@@ -29,6 +36,14 @@ const INTAKE = [
 ];
 const MANAGE = ['Status', 'Owner', 'Next action', 'Next action date', 'Last contact', 'Notes', 'Drive folder'];
 const HEADERS = INTAKE.concat(MANAGE);
+
+const SIGNALS = 'Signals';
+const SIGNAL_HEADERS = ['Updated (SAST)', 'Session', 'Country', 'Region', 'Currency', 'Days/yr',
+  'Diesel price', 'Grid price', 'Solar price', 'Solar share', 'Monthly fuel bill', 'Vehicles',
+  'Buses', 'Buses km/day', 'Taxis', 'Taxis km/day', 'Vans', 'Vans km/day', 'Rigid trucks', 'Rigid km/day',
+  'Truck-tractors', 'Truck-tractors km/day', 'Cars', 'Cars km/day',
+  'Annual saving', 'Saving %', 'Ready share', 'kWh/day', 'Depot kW', 'Solar kWp', 'Storage kWh', 'CO2 t/yr',
+  'utm_source', 'utm_medium', 'utm_campaign', 'Referrer host', 'Lead ref'];
 
 const STATUSES = ['New', 'Contacted', 'Qualified', 'Discovery', 'Site assessment', 'Proposal',
   'Negotiation', 'Won', 'Lost', 'Parked', 'Spam'];
@@ -85,6 +100,8 @@ function doPost(e) {
   const secret = props.getProperty('SHARED_SECRET');
   if (!secret || data.secret !== secret) return json_({ ok: false, error: 'unauthorised' });
 
+  if (data.kind === 'signal') return signal_(data);
+
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -107,11 +124,63 @@ function doPost(e) {
     const header = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
     const row = header.map(h => safe_(rec[h]));
     sh.appendRow(row);
+    if (data.session) linkSignal_(ss, data.session, ref);
     alert_(props, rec, routing);
+    if (data.page === '/fleet' && props.getProperty('CONFIRM_LEADS') === 'yes') confirm_(rec);
     return json_({ ok: true, ref: ref });
   } finally {
     lock.releaseLock();
   }
+}
+
+// One row per planner session; later updates overwrite the same row.
+function signal_(d) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let sh = ss.getSheetByName(SIGNALS);
+    if (!sh) {
+      sh = ss.insertSheet(SIGNALS);
+      sh.getRange(1, 1, 1, SIGNAL_HEADERS.length).setValues([SIGNAL_HEADERS])
+        .setFontWeight('bold').setBackground('#0b0a09').setFontColor('#F4F2ED');
+      sh.setFrozenRows(1);
+      sh.getRange('A:A').setNumberFormat('yyyy-mm-dd hh:mm');
+    }
+    const f = d.fleet || {}, g = k => f[k] || { n: 0, km: 0 };
+    const total = ['bus', 'taxi', 'lcv', 'rig', 'hvy', 'car'].reduce((a, k) => a + (Number(g(k).n) || 0), 0);
+    const vals = [new Date(), d.session, d.country, d.region, d.cur, d.days, d.dp, d.gp, d.sp, d.s, d.bill || '', total,
+      g('bus').n, g('bus').km, g('taxi').n, g('taxi').km, g('lcv').n, g('lcv').km, g('rig').n, g('rig').km,
+      g('hvy').n, g('hvy').km, g('car').n, g('car').km,
+      d.save, d.pct, d.ready, d.daily, d.depotKw, d.kwp, d.stor, d.co2,
+      d.utm_source, d.utm_medium, d.utm_campaign, d.ref].map(v => typeof v === 'number' ? v : safe_(v));
+    const hit = sh.getRange('B:B').createTextFinder(String(d.session)).matchEntireCell(true).findNext();
+    if (hit && hit.getRow() > 1) sh.getRange(hit.getRow(), 1, 1, vals.length).setValues([vals]);
+    else sh.appendRow(vals.concat(['']));
+    return json_({ ok: true });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function linkSignal_(ss, session, ref) {
+  const sh = ss.getSheetByName(SIGNALS);
+  if (!sh) return;
+  const hit = sh.getRange('B:B').createTextFinder(String(session)).matchEntireCell(true).findNext();
+  if (hit && hit.getRow() > 1) sh.getRange(hit.getRow(), SIGNAL_HEADERS.indexOf('Lead ref') + 1).setValue(ref);
+}
+
+// Optional: the operator gets their own estimate back straight away.
+function confirm_(r) {
+  if (!/^\S+@\S+\.\S+$/.test(r['Email'] || '')) return;
+  const est = String(r['Message'] || '').split('\n').filter(l => /^(Fleet:|Estimate)/.test(l)).join('\n');
+  const body = ['Hello ' + String(r['Name'] || '').split(' ')[0] + ',', '',
+    'Thank you for using the Silla Green Fleet Transition Planner. Your blueprint reference is ' + r['Ref'] + '.', '',
+    'Your estimate:', est, '',
+    'An electrification engineer from our team will be in touch within one business day to build your fleet blueprint around your actual routes and duty cycles.', '',
+    'Silla Green', 'A Silla Global company', 'www.sillagreen.com'].join('\n');
+  try { MailApp.sendEmail({ to: r['Email'], subject: 'Your fleet estimate, ' + r['Ref'], body: body, name: 'Silla Green', replyTo: 'info@sillaglobal.com' }); }
+  catch (err) { console.error('Confirmation email failed: ' + err); }
 }
 
 function alert_(props, r, routing) {

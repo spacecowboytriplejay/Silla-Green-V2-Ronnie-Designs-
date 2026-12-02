@@ -39,6 +39,7 @@ module.exports = async (req, res) => {
     consent: b.consent === true,
     consentVersion: CONSENT_VERSION,
     page: clip(b.page, 300),
+    session: String(b.session || '').replace(/[^a-z0-9]/gi, '').slice(0, 32),
     referrer: clip(b.referrer, 300),
     utm_source: clip(b.utm_source, 120), utm_medium: clip(b.utm_medium, 120),
     utm_campaign: clip(b.utm_campaign, 120), utm_content: clip(b.utm_content, 120), utm_term: clip(b.utm_term, 120)
