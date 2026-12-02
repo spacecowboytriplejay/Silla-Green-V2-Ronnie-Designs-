@@ -173,11 +173,11 @@ function linkSignal_(ss, session, ref) {
 // Optional: the operator gets their own estimate back straight away.
 function confirm_(r) {
   if (!/^\S+@\S+\.\S+$/.test(r['Email'] || '')) return;
-  const est = String(r['Message'] || '').split('\n').filter(l => /^(Fleet|Estimate|Ready)/.test(l)).join('\n');
+  const est = String(r['Message'] || '').split('\n').filter(l => /^(Fleet:|Estimate)/.test(l)).join('\n');
   const body = ['Hello ' + String(r['Name'] || '').split(' ')[0] + ',', '',
-    'Thank you for using the Silla Green Fleet Transition Planner. Your reference is ' + r['Ref'] + '.', '',
+    'Thank you for using the Silla Green Fleet Transition Planner. Your blueprint reference is ' + r['Ref'] + '.', '',
     'Your estimate:', est, '',
-    'An electrification engineer from our team will be in touch within one business day to build your plan around your actual routes, duty cycles and tariffs.', '',
+    'An electrification engineer from our team will be in touch within one business day to build your fleet blueprint around your actual routes and duty cycles.', '',
     'Silla Green', 'A Silla Global company', 'www.sillagreen.com'].join('\n');
   try { MailApp.sendEmail({ to: r['Email'], subject: 'Your fleet estimate, ' + r['Ref'], body: body, name: 'Silla Green', replyTo: 'info@sillaglobal.com' }); }
   catch (err) { console.error('Confirmation email failed: ' + err); }
