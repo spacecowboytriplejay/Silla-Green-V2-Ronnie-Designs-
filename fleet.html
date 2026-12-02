@@ -317,7 +317,7 @@ footer a{text-decoration:none;color:var(--mute)}
     $('rReady').textContent=has?`${ready} of ${n} vehicles (${Math.round(pr*100)}%) on today's technology.${far.length?` Your ${far.length>1?far.slice(0,-1).join(', ')+' and '+far.at(-1):far[0]} run further than one charge comfortably covers, so they need charging along the route: the corridor hubs Silla Green builds.`:''}`:'';
     $('rMonth').textContent=has&&save>0?`About ${fmt(save/12,cur)} a month back in the business.`:'';
     $('rKv').innerHTML=has?`<span>Diesel you stop buying</span><b>${kfmt(L)} litres a year</b>
-      <span>Each 1.00 rise in the diesel price costs you</span><b>${fmt(L,cur)} a year</b>`:'';
+      <span>A 10% rise in diesel would cost you</span><b>${fmt(dieselCost*0.1,cur)} more a year</b>`:'';
     last={cur,days,dp,gp,sp,s,bill,n,ready,L,kWall,dieselCost,elecCost,save,co2,daily,depotKw,kwp,stor,scale};
     writeHash(); queueSignal();
   }
